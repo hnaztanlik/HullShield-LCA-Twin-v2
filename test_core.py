@@ -58,3 +58,22 @@ def test_invalid_geometry_rejected():
 def test_transfer_efficiency_validation():
     with pytest.raises(ValueError):
         litres_at_transfer_efficiency({"solids_pct": 70, "dft_um": 100, "area_m2": 100}, 0)
+
+
+def test_source_catalogue_keeps_epd_declared_units_and_unmapped_status():
+    from data_catalogue import load_coating_products
+    products = load_coating_products()
+    assert len(products) >= 2
+    assert all(p["declared_unit"] == "1 kg product" for p in products)
+    assert all(p["mapping_to_hullshield_archetype"] == "not_mapped" for p in products)
+
+
+def test_imo_fuel_factors_are_positive_and_source_linked():
+    from data_catalogue import load_fuel_factors
+    data = load_fuel_factors()
+    assert data["source"]["organization"] == "International Maritime Organization"
+    factors = data["factors"]
+    assert len(factors) >= 8
+    assert all(row["cf_t_co2_per_t_fuel"] > 0 for row in factors)
+    diesel = next(row for row in factors if row["fuel"] == "Diesel/Gas oil")
+    assert diesel["cf_t_co2_per_t_fuel"] == pytest.approx(3.206)

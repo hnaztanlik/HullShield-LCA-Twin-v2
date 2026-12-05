@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "title": "2024 Guidelines on the method of calculation of the attained Energy Efficiency Design Index (EEDI) for new ships, as amended; fuel conversion factor table reproduced in IMO MEPC.395(82), Annex 7",
+    "organization": "International Maritime Organization",
+    "document": "MEPC.395(82)",
+    "url": "https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/MEPC.395%2882%29%20%281%29.pdf",
+    "unit": "t CO2 per t fuel",
+    "scope_note": "Tank-to-wake CO2 conversion factors based on fuel carbon content; not well-to-wake lifecycle GHG intensities."
+  },
+  "factors": [
+    {"fuel": "Diesel/Gas oil", "cf_t_co2_per_t_fuel": 3.206},
+    {"fuel": "Light fuel oil (LFO)", "cf_t_co2_per_t_fuel": 3.151},
+    {"fuel": "Heavy fuel oil (HFO)", "cf_t_co2_per_t_fuel": 3.114},
+    {"fuel": "LPG (Propane)", "cf_t_co2_per_t_fuel": 3.000},
+    {"fuel": "LPG (Butane)", "cf_t_co2_per_t_fuel": 3.030},
+    {"fuel": "LNG", "cf_t_co2_per_t_fuel": 2.750},
+    {"fuel": "Methanol", "cf_t_co2_per_t_fuel": 1.375},
+    {"fuel": "Ethanol", "cf_t_co2_per_t_fuel": 1.913}
+  ]
+}

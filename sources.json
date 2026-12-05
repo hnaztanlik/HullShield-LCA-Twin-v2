@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "id": "EPD-NEPD-7034-6432-EN",
+      "source_type": "environmental_product_declaration",
+      "title": "SeaQuantum X200 EPD",
+      "publisher": "The Norwegian EPD Foundation",
+      "owner": "Jotun A/S",
+      "publication_date": "2024-07-02",
+      "valid_to": "2029-07-02",
+      "url": "https://epd-global.no/getfile.php/13195949-1741700421/EPDer/Byggevarer/Maling/NEPD-7034-6432_SeaQuantum-X200--Jotun-COSCO-Marine-Coatings--Qingdao--Co-Ltd.pdf",
+      "extracted_fields": ["declared_unit", "density", "volume_solids", "DFT_range", "theoretical_spreading_rate", "GWP_total_by_module"],
+      "limitations": "EPD declares 1 kg product; EPD scope includes A1-A4, C1-C4 and D. Product is a finish coat and does not represent a full hull coating system."
+    },
+    {
+      "id": "EPD-NEPD-4317-3551-EN",
+      "source_type": "environmental_product_declaration",
+      "title": "Megayacht Imperial Antifouling EPD",
+      "publisher": "The Norwegian EPD Foundation",
+      "owner": "Jotun A/S",
+      "publication_date": "2024-03-28",
+      "valid_to": "2028-03-28",
+      "url": "https://epdnorway.lca-data.com/resource/sources/b8fb69d4-b296-4f8b-bda6-fc8d32bdc334/30623ecb-a325-4f36-b4be-0814ddaccc4f.pdf?version=00.01.000",
+      "extracted_fields": ["declared_unit", "density", "volume_solids", "DFT_range", "theoretical_spreading_rate", "service_period_note", "GWP_total_by_module"],
+      "limitations": "EPD declares 1 kg product; service period is conditional on limited stationary periods and complete system. EPD product data is not equivalent to the entire coating system."
+    },
+    {
+      "id": "IMO-MEPC-395-82",
+      "source_type": "regulatory_methodology",
+      "title": "IMO 2024 EEDI Guidelines fuel CO2 conversion factors",
+      "publisher": "International Maritime Organization",
+      "publication_date": "2024-10-04",
+      "url": "https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/MEPC.395%2882%29%20%281%29.pdf",
+      "extracted_fields": ["fuel_specific_CF_tCO2_per_tFuel"],
+      "limitations": "Fuel carbon conversion factors for CO2; not full well-to-wake GHG factors."
+    },
+    {
+      "id": "IES-EPD-GUIDANCE",
+      "source_type": "programme_guidance",
+      "title": "EPD development process",
+      "publisher": "The International EPD System",
+      "url": "https://ps.prod.environdec.com/getting-started/epd-development",
+      "extracted_fields": ["PCR_selection", "LCA", "independent_verification", "registration"],
+      "limitations": "General programme guidance; applicable PCR must be checked for each product category."
+    }
+  ]
+}

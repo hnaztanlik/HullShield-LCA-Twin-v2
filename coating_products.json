@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "description": "Manufacturer-specific marine coating EPD records. Raw declared-unit data only; not automatically mapped to generic coating archetypes.",
+  "products": [
+    {
+      "id": "jotun_seaquantum_x200_nepd_7034_6432",
+      "manufacturer": "Jotun A/S",
+      "product": "SeaQuantum X200",
+      "product_type": "silyl methacrylate antifouling finish coat",
+      "application": "immersed underwater hull; finish coat over approved system",
+      "market_and_manufacturing_site": "Jotun COSCO Marine Coatings (Qingdao) Co. Ltd., Qingdao, China",
+      "epd_number": "NEPD-7034-6432-EN",
+      "program_operator": "The Norwegian EPD Foundation",
+      "declared_unit": "1 kg product",
+      "issue_date": "2024-07-02",
+      "valid_to": "2029-07-02",
+      "pcr": "EN 15804:2012+A2:2019 core PCR; IBU PCR Part B for coatings with organic binders",
+      "verification": "EPD tool/background data and test EPD independently verified under EPD Norway procedure; third-party verifier Norsus AS",
+      "technical_data": {
+        "density_kg_l": 1.9,
+        "volume_solids_pct": 55,
+        "volume_solids_tolerance_pct": 2,
+        "dft_min_um": 75,
+        "dft_max_um": 175,
+        "wft_min_um": 135,
+        "wft_max_um": 320,
+        "theoretical_spreading_rate_min_m2_l": 3.1,
+        "theoretical_spreading_rate_max_m2_l": 7.3,
+        "service_period_note": "up to 90 months as part of a complete coating system; not a stand-alone guaranteed product service life"
+      },
+      "lca_gwp_total_kg_co2e_per_declared_unit": {
+        "A1": 3.95,
+        "A2": 0.0513,
+        "A3": 0.0955,
+        "A1_A3_sum": 4.0968,
+        "A4": 0.0612,
+        "C1": 0.0,
+        "C2": 0.00365,
+        "C3": 0.0,
+        "C4": 0.0153,
+        "D": 0.0
+      },
+      "data_status": "manufacturer_specific_epd",
+      "mapping_to_hullshield_archetype": "not_mapped",
+      "source_url": "https://epd-global.no/getfile.php/13195949-1741700421/EPDer/Byggevarer/Maling/NEPD-7034-6432_SeaQuantum-X200--Jotun-COSCO-Marine-Coatings--Qingdao--Co-Ltd.pdf"
+    },
+    {
+      "id": "jotun_megayacht_imperial_nepd_4317_3551",
+      "manufacturer": "Jotun A/S",
+      "product": "Megayacht Imperial Antifouling",
+      "product_type": "silyl acrylate antifouling finish coat",
+      "application": "immersed underwater hull; finish coat over approved primers and tie coats",
+      "market_and_manufacturing_site": "Jotun Paints (Europe) Ltd, Flixborough, United Kingdom",
+      "epd_number": "NEPD-4317-3551-EN",
+      "program_operator": "The Norwegian EPD Foundation",
+      "declared_unit": "1 kg product",
+      "issue_date": "2024-03-28",
+      "valid_to": "2028-03-28",
+      "pcr": "EN 15804:2012+A2:2019 core PCR; IBU PCR Part B for coatings with organic binders",
+      "verification": "EPD tool/background data and test EPD independently verified under EPD Norway procedure; third-party verifier Norsus AS",
+      "technical_data": {
+        "density_kg_l": 1.6,
+        "volume_solids_pct": 47,
+        "volume_solids_tolerance_pct": 2,
+        "dft_min_um": 75,
+        "dft_max_um": 150,
+        "wft_min_um": 160,
+        "wft_max_um": 320,
+        "theoretical_spreading_rate_min_m2_l": 3.2,
+        "theoretical_spreading_rate_max_m2_l": 6.4,
+        "service_period_note": "up to 36 months with limited stationary periods as part of a complete coating system"
+      },
+      "lca_gwp_total_kg_co2e_per_declared_unit": {
+        "A1": 4.16,
+        "A2": 0.194,
+        "A3": 0.144,
+        "A1_A3_sum": 4.498,
+        "A4": 0.0191,
+        "C1": 0.0,
+        "C2": 0.00311,
+        "C3": 0.0,
+        "C4": 0.0138,
+        "D": 0.0
+      },
+      "data_status": "manufacturer_specific_epd",
+      "mapping_to_hullshield_archetype": "not_mapped",
+      "source_url": "https://epdnorway.lca-data.com/resource/sources/b8fb69d4-b296-4f8b-bda6-fc8d32bdc334/30623ecb-a325-4f36-b4be-0814ddaccc4f.pdf?version=00.01.000"
+    }
+  ]
+}

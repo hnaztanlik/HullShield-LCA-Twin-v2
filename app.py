@@ -9,6 +9,7 @@ from coating_physics import (
 from lca_engine import calculate_5yr_coating_lca, compare_all_underwater_systems
 from hull_3d import build_superyacht_3d_twin
 from paint_calculator import calculate_detailed_paint_requirement
+from data_catalogue import load_coating_products, load_fuel_factors, load_sources
 
 st.set_page_config(page_title="HullShield LCA-Twin v2", layout="wide")
 st.title("🛥️ HullShield LCA-Twin v2")
@@ -60,7 +61,7 @@ lca = calculate_5yr_coating_lca(lwl, areas, speed, idle, temp, uv, uw_coating, t
 df_comp = compare_all_underwater_systems(lwl, areas, speed, idle, temp, uv, top_coating)
 df_paint, paint_sum = calculate_detailed_paint_requirement(areas, uw_coating, top_coating, app_method)
 
-t1, t2, t3, t4 = st.tabs(["🌐 3B durum modeli", "🎨 Boya sarfiyatı", "♻️ 5 yıllık etki tahmini", "📊 Senaryo karşılaştırması"])
+t1, t2, t3, t4, t5 = st.tabs(["🌐 3B durum modeli", "🎨 Boya sarfiyatı", "♻️ 5 yıllık etki tahmini", "📊 Senaryo karşılaştırması", "📚 Veri kaynakları"] )
 with t1:
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Tahmini deplasman", f"{areas['displacement_ton']:,.0f} t")
@@ -112,3 +113,27 @@ with t4:
         breakdown.to_excel(writer, sheet_name="LCA_Modulleri", index=False)
         assumptions.to_excel(writer, sheet_name="Varsayimlar", index=False)
     st.download_button("📥 HullShield v2 senaryo raporunu indir (.xlsx)", buffer.getvalue(), f"HullShield_v2_{int(loa)}m.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
+with t5:
+    st.subheader("Kaynaklı ürün verileri ve veri kalitesi")
+    st.info("Bu katalogdaki ürün EPD verileri, mevcut genel kaplama arketiplerine otomatik aktarılmaz. Ürün kimliği, kaplama rolü, coğrafya, beyan birimi ve sistem sınırı doğrulanmadan eşleştirme yapılmaz.")
+    products = load_coating_products()
+    for product in products:
+        with st.expander(f"{product['manufacturer']} — {product['product']} ({product['epd_number']})"):
+            st.write(f"**Uygulama:** {product['application']}")
+            st.write(f"**Üretim yeri/pazarı:** {product['market_and_manufacturing_site']}")
+            st.write(f"**Beyan birimi:** {product['declared_unit']} | **Geçerlilik:** {product['valid_to']}")
+            st.write(f"**PCR:** {product['pcr']}")
+            st.write("**Teknik veriler (EPD'den):**", product['technical_data'])
+            st.write("**GWP-total (kg CO₂e / beyan birimi):**", product['lca_gwp_total_kg_co2e_per_declared_unit'])
+            st.caption("Ürün EPD'si; tüm gövde kaplama sisteminin, uygulamanın veya gemi operasyonunun LCA sonucu değildir.")
+            st.markdown(f"[EPD belgesini aç]({product['source_url']})")
+    st.subheader("Yakıt CO₂ dönüşüm faktörleri")
+    fuel_data = load_fuel_factors()
+    st.dataframe(pd.DataFrame(fuel_data['factors']), use_container_width=True, hide_index=True)
+    st.caption(f"Kaynak: {fuel_data['source']['title']}. {fuel_data['source']['scope_note']}")
+    st.markdown(f"[IMO belgesini aç]({fuel_data['source']['url']})")
+    st.subheader("Kaynak kayıt defteri")
+    source_rows = [{"ID": x['id'], "Tür": x['source_type'], "Başlık": x['title'], "Yayıncı": x['publisher'], "Tarih": x.get('publication_date', '—'), "Sınırlamalar": x['limitations'], "URL": x['url']} for x in load_sources()]
+    st.dataframe(pd.DataFrame(source_rows), use_container_width=True, hide_index=True)
+    st.caption("Veri durumu: Üretici EPD'si = ürün özelinde kaynaklı veri; IMO faktörü = resmi metodolojik kaynak; genel boya arketipleri ve bazı mühendislik katsayıları = doğrulama bekleyen varsayımlar.")
